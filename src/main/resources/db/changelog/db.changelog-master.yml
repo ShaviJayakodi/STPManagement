@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+<!-- Create Users Table -->
+<changeSet id="001-create-users-table" author="system">
+<createTable tableName="users">
+<column name="id" type="BIGINT" autoIncrement="true">
+<constraints primaryKey="true"/>
+</column>
+<column name="username" type="VARCHAR(50)">
+<constraints nullable="false" unique="true"/>
+</column>
+<column name="password" type="VARCHAR(255)">
+<constraints nullable="false"/>
+</column>
+<column name="full_name" type="VARCHAR(100)">
+<constraints nullable="false"/>
+</column>
+<column name="email" type="VARCHAR(100)">
+<constraints nullable="false" unique="true"/>
+</column>
+<column name="role" type="VARCHAR(20)">
+<constraints nullable="false"/>
+</column>
+<column name="is_active" type="BOOLEAN" defaultValue="true"/>
+<column name="created_date" type="TIMESTAMP">
+<constraints nullable="false"/>
+</column>
+<column name="last_login" type="TIMESTAMP"/>
+<column name="failed_login_attempts" type="INTEGER" defaultValue="0"/>
+<column name="account_locked" type="BOOLEAN" defaultValue="false"/>
+</createTable>
+</changeSet>
+
+<!-- Create Customers Table -->
+<changeSet id="002-create-customers-table" author="system">
+<createTable tableName="customers">
+<column name="id" type="BIGINT" autoIncrement="true">
+<constraints primaryKey="true"/>
+</column>
+<column name="full_name" type="VARCHAR(100)">
+<constraints nullable="false"/>
+</column>
+<column name="primary_contact" type="VARCHAR(20)">
+<constraints nullable="false"/>
+</column>
+<column name="email_address" type="VARCHAR(100)">
+<constraints nullable="false" unique="true"/>
+</column>
+<column name="whatsapp_number" type="VARCHAR(20)"/>
+<column name="complete_address" type="TEXT">
+<constraints nullable="false"/>
+</column>
+<column name="registration_date" type="TIMESTAMP">
+<constraints nullable="false"/>
+</column>
+<column name="customer_id" type="VARCHAR(50)">
+<constraints unique="true"/>
+</column>
+</createTable>
+</changeSet>
+
+<!-- Create Packages Table -->
+<changeSet id="003-create-packages-table" author="system">
+<createTable tableName="packages">
+<column name="id" type="BIGINT" autoIncrement="true">
+<constraints primaryKey="true"/>
+</column>
+<column name="category" type="VARCHAR(100)">
+<constraints nullable="false"/>
+</column>
+<column name="sub_category" type="VARCHAR(100)"/>
+<column name="package_name" type="VARCHAR(100)">
+<constraints nullable="false"/>
+</column>
+<column name="description" type="TEXT"/>
+<column name="base_price" type="DECIMAL(10,2)">
+<constraints nullable="false"/>
+</column>
+<column name="min_discount" type="DECIMAL(5,2)" defaultValue="0.00"/>
+<column name="max_discount" type="DECIMAL(5,2)" defaultValue="0.00"/>
+<column name="details" type="TEXT"/>
+<column name="terms" type="TEXT"/>
+<column name="is_active" type="BOOLEAN" defaultValue="true"/>
+</createTable>
+</changeSet>
+
+<!-- Create Events Table -->
+<changeSet id="004-create-events-table" author="system">
+<createTable tableName="events">
+<column name="id" type="BIGINT" autoIncrement="true">
+<constraints primaryKey="true"/>
+</column>
+<column name="customer_id" type="BIGINT">
+<constraints nullable="false" foreignKeyName="fk_event_customer"
+referencedTableName="customers" referencedColumnNames="id"/>
+</column>
+<column name="package_id" type="BIGINT">
+<constraints foreignKeyName="fk_event_package"
+referencedTableName="packages" referencedColumnNames="id"/>
+</column>
+<column name="event_type" type="VARCHAR(100)">
+<constraints nullable="false"/>
+</column>
+<column name="sub_category" type="VARCHAR(100)"/>
+<column name="event_sub_type" type="VARCHAR(100)"/>
+<column name="couple_names" type="VARCHAR(200)"/>
+<column name="event_date_time" type="TIMESTAMP">
+<constraints nullable="false"/>
+</column>
+<column name="agenda_pdf_path" type="VARCHAR(255)"/>
+<column name="base_amount" type="DECIMAL(10,2)"/>
+<column name="discount_percent" type="DECIMAL(5,2)" defaultValue="0.00"/>
+<column name="final_amount" type="DECIMAL(10,2)"/>
+<column name="advance_payment" type="DECIMAL(10,2)" defaultValue="0.00"/>
+<column name="outstanding_balance" type="DECIMAL(10,2)"/>
+<column name="venue" type="VARCHAR(255)">
+<constraints nullable="false"/>
+</column>
+<column name="salon_name" type="VARCHAR(255)"/>
+<column name="special_requirements" type="TEXT"/>
+<column name="status" type="VARCHAR(20)" defaultValue="INQUIRY"/>
+<column name="created_date" type="TIMESTAMP">
+<constraints nullable="false"/>
+</column>
+<column name="updated_date" type="TIMESTAMP"/>
+</createTable>
+</changeSet>
+
+</databaseChangeLog>
